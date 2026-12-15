@@ -54,7 +54,7 @@ footer{background:#0b3025;color:#e9e2d0;padding:30px 22px;text-align:center;marg
 </section>
 <section class="section" id="mushaf"><div class="section-head"><div><h2>المصحف الإلكتروني</h2><p>افتح المصحف وتابع القراءة عبر مصدر موثوق.</p></div></div>
 <div class="pdfbox"><div><h3>اقرأ القرآن الكريم</h3><p>يمكنك فتح المصحف الإلكتروني في نافذة مستقلة.</p></div><a class="btn btn-gold" href="https://quran.com/" target="_blank" rel="noopener">فتح المصحف الإلكتروني ↗</a></div></section>
-<section class="section" id="recitations"><div class="section-head"><div><h2>أصوات قرآنية</h2><p>اختر القارئ المفضل لديك. يمكن إضافة قراء آخرين لاحقاً.</p></div><a href="https://www.mp3quran.net/ar/" target="_blank" rel="noopener" style="color:var(--green);font-weight:bold">مكتبة التلاوات ↗</a></div>
+<section class="section" id="recitations"><div class="section-head"><div><h2>أصوات قرآنية</h2><p>اختر القارئ والسورة، واستمع مباشرة من مكتبة MP3Quran.</p></div><a href="https://www.mp3quran.net/ar/" target="_blank" rel="noopener" style="color:var(--green);font-weight:bold">مصدر التلاوات ↗</a></div>
 <div class="reciters" id="reciterList">
 <button class="reciter" data-reciter="عبد الباسط عبد الصمد"><span class="mic">♫</span><strong>عبد الباسط عبد الصمد</strong><small>قارئ القرآن الكريم</small></button>
 <button class="reciter" data-reciter="ماهر المعيقلي"><span class="mic">♫</span><strong>ماهر المعيقلي</strong><small>قارئ القرآن الكريم</small></button>
@@ -64,8 +64,12 @@ footer{background:#0b3025;color:#e9e2d0;padding:30px 22px;text-align:center;marg
 <button class="reciter" data-reciter="صالح البدير"><span class="mic">♫</span><strong>صالح البدير</strong><small>قارئ القرآن الكريم</small></button>
 <button class="reciter" data-reciter="عبد الودود حنيف"><span class="mic">♫</span><strong>عبد الودود حنيف</strong><small>قارئ القرآن الكريم</small></button>
 </div>
-<div class="player" style="margin-top:20px"><div><button type="button" aria-label="تشغيل" id="playBtn">▶</button></div><div><div id="playerStatus" class="status">اختر قارئاً ثم افتح مكتبة التلاوات للاستماع</div><audio controls preload="none" id="audioPlayer"></audio></div><a class="btn btn-gold" href="https://www.mp3quran.net/ar/" target="_blank" rel="noopener">استمع الآن ↗</a></div>
-<p style="color:var(--muted);font-size:12px">ملاحظة: تم ربط الموقع بمكتبة خارجية للتلاوات. لم نضع روابط صوتية مباشرة غير متحققة؛ يمكن إضافة روابط بث موثوقة لكل قارئ عند اعتمادها.</p>
+<div class="player" style="margin-top:20px;grid-template-columns:1fr 1fr 2fr">
+<label>السورة<select id="surahSelect" aria-label="اختر السورة"><option value="1">1 — الفاتحة</option></select></label>
+<label>الرواية<select id="recitationSelect" aria-label="اختر الرواية" disabled><option>اختر القارئ أولاً</option></select></label>
+<div><div id="playerStatus" class="status" role="status">اختر قارئاً ثم سورة لبدء الاستماع</div><audio controls preload="none" id="audioPlayer" style="width:100%;margin-top:8px"></audio></div>
+</div>
+<p id="audioNotice" style="color:var(--muted);font-size:12px;margin-top:10px">يتم جلب التسجيلات وروابط الصوت من واجهة MP3Quran العامة. قد لا تتوفر تسجيلات لكل قارئ أو لكل سورة.</p>
 </section>
 <section class="section" id="pdf"><div class="section-head"><div><h2>المصحف بصيغة PDF</h2><p>روابط لمصادر المصاحف والطبعات المعتمدة.</p></div></div><div class="pdfbox"><div><h3>مجمع الملك فهد لطباعة المصحف الشريف</h3><p>المصدر الرسمي للمصاحف ونسخ القرآن.</p></div><a class="btn btn-gold" href="https://qurancomplex.gov.sa/" target="_blank" rel="noopener">زيارة المصدر الرسمي ↗</a></div></section>
 <section class="section" id="azkar"><div class="section-head"><div><h2>أذكار المسلم</h2><p>نماذج أولية للأذكار مع عدّاد للتكرار.</p></div></div>
@@ -79,16 +83,76 @@ footer{background:#0b3025;color:#e9e2d0;padding:30px 22px;text-align:center;marg
 <footer><strong>SUJDAH | سُجْدَة</strong><br>القرآن خريطة الحياة • القرآن خريطة الحياة<br><small>© <span id="year"></span> SUJDAH.com</small></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-document.querySelectorAll('.reciter').forEach(btn=>btn.addEventListener('click',()=>{
+const MP3_API='https://api.mp3quran.net/v4';
+const surahSelect=document.getElementById('surahSelect');
+const recitationSelect=document.getElementById('recitationSelect');
+const audioPlayer=document.getElementById('audioPlayer');
+const playerStatus=document.getElementById('playerStatus');
+let selectedReciter=null, selectedRecitations=[];
+async function apiGet(path){
+ const response=await fetch(MP3_API+path,{headers:{'Accept':'application/json'}});
+ if(!response.ok) throw new Error('HTTP '+response.status);
+ return response.json();
+}
+async function loadSurahs(){
+ try{
+  const result=await apiGet('/surahs?all=true&locale=ar');
+  const rows=result.data||[];
+  if(rows.length){
+   surahSelect.innerHTML=rows.map(s=>`<option value="${s.number}">${s.number} — ${s.name}</option>`).join('');
+  }
+ }catch(e){console.warn('تعذر تحميل قائمة السور:',e);}
+}
+async function chooseReciter(name,button){
  document.querySelectorAll('.reciter').forEach(x=>x.classList.remove('active'));
- btn.classList.add('active');
- document.getElementById('playerStatus').textContent='القارئ المختار: '+btn.dataset.reciter+' — افتح مكتبة التلاوات لاختيار السورة.';
-}));
+ button.classList.add('active');
+ selectedReciter=name; selectedRecitations=[];
+ audioPlayer.pause(); audioPlayer.removeAttribute('src'); audioPlayer.load();
+ recitationSelect.disabled=true; recitationSelect.innerHTML='<option>جارٍ تحميل الروايات...</option>';
+ playerStatus.textContent='جارٍ البحث عن تسجيلات '+name+'...';
+ try{
+  const found=await apiGet('/reciters?q='+encodeURIComponent(name)+'&all=true&locale=ar');
+  const candidates=found.data||[];
+  const normalized=name.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+  const match=candidates.find(r=>(r.name||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()===normalized)
+    || candidates.find(r=>(r.name||'').includes(name)||name.includes(r.name||''));
+  if(!match) throw new Error('لم نعثر على هذا القارئ في فهرس الخدمة');
+  const reads=await apiGet('/recitations?reciter='+encodeURIComponent(match.code)+'&all=true&locale=ar');
+  selectedRecitations=reads.data||[];
+  if(!selectedRecitations.length) throw new Error('لا توجد روايات متاحة لهذا القارئ حالياً');
+  recitationSelect.innerHTML=selectedRecitations.map((r,i)=>`<option value="${i}">${(r.riwayahs||[]).map(x=>x.name||x.code).join('، ')||'رواية'} — ${r.style||'تلاوة'}</option>`).join('');
+  recitationSelect.disabled=false;
+  playerStatus.textContent='تم العثور على '+name+'. اختر الرواية والسورة ثم اضغط تشغيل.';
+  await loadSelectedAudio();
+ }catch(e){
+  recitationSelect.innerHTML='<option>غير متاح حالياً</option>'; recitationSelect.disabled=true;
+  playerStatus.textContent=e.message+'. يمكنك مراجعة مكتبة MP3Quran.';
+ }
+}
+async function loadSelectedAudio(){
+ if(!selectedRecitations.length) return;
+ const rec=selectedRecitations[Number(recitationSelect.value)||0];
+ const surah=Number(surahSelect.value||1);
+ playerStatus.textContent='جارٍ تجهيز التلاوة...';
+ audioPlayer.pause(); audioPlayer.removeAttribute('src'); audioPlayer.load();
+ try{
+  const result=await apiGet('/recitations/'+encodeURIComponent(rec.code)+'/surahs/'+surah);
+  const url=result.data?.files?.original?.url;
+  if(!url) throw new Error('التسجيل غير متوفر لهذه السورة');
+  audioPlayer.src=url; audioPlayer.load();
+  const surahName=surahSelect.options[surahSelect.selectedIndex]?.text||'السورة';
+  playerStatus.textContent=selectedReciter+' — '+surahName+' — اضغط تشغيل للاستماع.';
+ }catch(e){playerStatus.textContent='لا يتوفر تسجيل لهذه السورة ضمن هذه الرواية. اختر سورة أخرى.';}
+}
+document.querySelectorAll('.reciter').forEach(btn=>btn.addEventListener('click',()=>chooseReciter(btn.dataset.reciter,btn)));
+recitationSelect.addEventListener('change',loadSelectedAudio);
+surahSelect.addEventListener('change',()=>{if(selectedRecitations.length)loadSelectedAudio();});
+loadSurahs();
 document.querySelectorAll('.counter').forEach(btn=>btn.addEventListener('click',()=>{
  const span=btn.querySelector('span'), max=Number(btn.dataset.count);let n=Number(span.textContent);
  n=n>=max?0:n+1;span.textContent=n;
 }));
-document.getElementById('playBtn').addEventListener('click',()=>document.getElementById('playerStatus').textContent='اختر قارئاً وسورة من مكتبة التلاوات الخارجية؛ لا يوجد ملف صوتي مباشر مضاف بعد.');
+
 document.getElementById('themeBtn').addEventListener('click',()=>{
  document.body.classList.toggle('night');
  if(document.body.classList.contains('night')){document.body.style.background='#15251f';document.body.style.color='#f4efdf'}
