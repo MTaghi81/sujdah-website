@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103f32">
+<meta name="description" content="سجدة — القرآن خريطة الحياة. منصة للمصحف الإلكتروني والتلاوات القرآنية وأذكار المسلم.">
+<title>SUJDAH | سجدة — القرآن خريطة الحياة</title>
+<style>
+:root{--green:#103f32;--green2:#174d3d;--gold:#d6b66c;--gold2:#b78d37;--cream:#f7f1e4;--ink:#17251f;--muted:#68766d;--white:#fffdf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}button,select,input{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(10,48,37,.97);color:#fff;border-bottom:1px solid #b99143;backdrop-filter:blur(12px)}
+.nav{max-width:1200px;margin:auto;padding:10px 22px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:190px}.brand svg{width:44px;height:44px}.brand strong{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;color:#f5e9ca;line-height:1}.brand small{display:block;font-size:11px;color:var(--gold);letter-spacing:0}
+.links{display:flex;gap:22px;align-items:center}.links a{font-size:14px;color:#f6f1e5}.links a:hover{color:var(--gold)}.navbtn{border:1px solid #789184;background:transparent;color:white;border-radius:22px;padding:6px 13px}
+.hero{background:radial-gradient(ellipse at 50% 20%,#24634b 0,#103f32 45%,#092c23 100%);color:#fff;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;background-image: repeating-linear-gradient(45deg,transparent 0 25px,#d6b66c 26px 27px,transparent 28px 52px)}
+.hero:after{background-image:repeating-linear-gradient(-45deg,transparent 0 25px,#d6b66c 26px 27px,transparent 28px 52px);opacity:.08}
+.hero-inner{max-width:1120px;margin:auto;padding:54px 24px 70px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;position:relative;z-index:1}
+.hero-copy{text-align:right}.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:1px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.12;margin:10px 0;color:#fff7e5;font-family:Georgia,Tahoma,serif;letter-spacing:2px}.hero h1 span{display:block;font-family:Tahoma,Arial,sans-serif;font-size:clamp(25px,3vw,36px);letter-spacing:0;color:var(--gold);margin-top:8px}.hero p{color:#e8e8d9;font-size:18px;max-width:540px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:28px;padding:12px 23px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-gold{background:linear-gradient(135deg,#f0d58e,#bd913b);color:#153b2d;box-shadow:0 5px 16px #0003}.btn-outline{border:1px solid #d6b66c;color:#f9edcf;background:#ffffff0c}
+.hero-art{display:flex;align-items:center;justify-content:center;min-height:300px}.book-scene{width:min(100%,430px);aspect-ratio:1.2;position:relative;display:grid;place-items:center}.arch{position:absolute;width:75%;height:100%;border:7px solid #d6b66c;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:inset 0 0 0 8px #ffffff12,0 0 35px #0005}.moon{position:absolute;top:4%;font-size:64px;color:#f4d27c;text-shadow:0 0 20px #e7c46c}.openbook{position:relative;margin-top:80px;width:82%;height:120px;display:flex;filter:drop-shadow(0 15px 9px #0008);transform:perspective(400px) rotateX(8deg)}.page{width:50%;height:100%;background:linear-gradient(135deg,#fff5d9,#d9bd7e);border:2px solid #9b7435;position:relative}.page:first-child{border-radius:8px 22px 5px 8px;transform:skewY(5deg)}.page:last-child{border-radius:22px 8px 8px 5px;transform:skewY(-5deg)}.page:after{content:"۞  ۞  ۞\A ﴿ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴾\A ۞  ۞  ۞";white-space:pre;position:absolute;inset:20px 7px;text-align:center;color:#87652d;font-family:serif;font-size:14px;line-height:2.4}
+.features{max-width:1160px;margin:-35px auto 0;padding:0 22px;position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature{background:var(--white);border:1px solid var(--gold);border-radius:22px;padding:23px 18px;text-align:center;box-shadow:0 8px 24px #3b2b1012}.feature .ico{font-size:35px;color:var(--green)}.feature h3{margin:7px 0 2px;font-size:19px;color:#122d22}.feature p{font-size:13px;color:var(--muted);margin:0 0 14px}.feature a{display:inline-block;background:var(--green);color:white;border-radius:20px;padding:7px 18px;font-size:13px}
+.section{max-width:1160px;margin:70px auto;padding:0 22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}.section h2{margin:0;color:var(--green);font-size:30px}.section-head p{margin:3px 0;color:var(--muted);font-size:14px}
+.reciters{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.reciter{background:#fffdf8;border:1px solid #dfc98f;border-radius:18px;padding:20px 12px;text-align:center;transition:.2s}.reciter:hover,.reciter.active{border-color:var(--green);box-shadow:0 8px 20px #103f321c;transform:translateY(-2px)}.reciter .mic{width:58px;height:58px;border-radius:50%;background:#f3ead3;color:var(--green);display:grid;place-items:center;margin:0 auto 10px;font-size:27px}.reciter strong{display:block}.reciter small{color:var(--muted)}
+.player{background:var(--green);color:white;border:1px solid #c7a451;border-radius:20px;padding:18px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}.player button{border:0;background:transparent;color:white;font-size:20px}.player select{background:#174d3d;border:1px solid #789184;color:white;padding:9px;border-radius:10px;max-width:230px}.player .status{font-size:13px;color:#e6d6a8}.player audio{width:100%;height:34px;margin-top:7px}
+.azkar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.zekr{background:#fffdf8;border:1px solid #dfc98f;border-radius:18px;padding:22px}.zekr h3{margin:0;color:var(--green)}.zekr p{font-size:19px;line-height:2;color:#253d30}.counter{background:var(--green);color:#fff;border:0;border-radius:22px;padding:8px 20px}
+.pdfbox{background:#e9dfc7;border:1px solid #d4bb7d;border-radius:22px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.pdfbox h3{margin:0;color:var(--green)}
+footer{background:#0b3025;color:#e9e2d0;padding:30px 22px;text-align:center;margin-top:70px}footer strong{color:var(--gold)}
+@media(max-width:850px){.links{gap:10px}.links a{font-size:12px}.hero-inner{grid-template-columns:1fr;text-align:center;padding-top:38px}.hero-copy{text-align:center}.hero-copy p{margin-inline:auto}.hero-art{min-height:220px}.features{grid-template-columns:repeat(2,1fr)}.reciters{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.nav{flex-wrap:wrap;gap:10px}.brand{min-width:0}.links{order:3;width:100%;justify-content:space-between;overflow:auto}.navbtn{margin-right:auto}.hero-inner{padding:35px 18px 55px}.hero p{font-size:15px}.features{gap:9px;padding:0 12px}.feature{padding:16px 9px}.feature h3{font-size:16px}.feature p{font-size:12px}.section{margin:48px auto}.section h2{font-size:24px}.reciters{grid-template-columns:repeat(2,1fr)}.player{grid-template-columns:1fr;gap:8px}.player select{max-width:none;width:100%}.azkar-grid{grid-template-columns:1fr}.pdfbox{display:block;text-align:center}.pdfbox .btn{margin-top:14px}}
+</style>
+</head>
+<body>
+<header class="topbar"><nav class="nav">
+<a class="brand" href="#home" aria-label="Sujdah home">
+<svg viewBox="0 0 100 100" role="img" aria-label="مصحف مفتوح وهلال"><path d="M50 9a24 24 0 1 0 24 36A27 27 0 0 1 50 9" fill="#e2c16d"/><path d="M12 49 Q31 39 50 53 Q69 39 88 49 L84 78 Q66 68 50 82 Q34 68 16 78Z" fill="#f7f1e4" stroke="#d6b66c" stroke-width="4"/><path d="M50 53V82M21 55q15-5 25 4M79 55q-15-5-25 4" fill="none" stroke="#174d3d" stroke-width="3"/></svg>
+<span><strong>SUJDAH</strong><small>سُجدة | القرآن خريطة الحياة</small></span></a>
+<div class="links"><a href="#mushaf">المصحف</a><a href="#recitations">التلاوات</a><a href="#azkar">أذكار المسلم</a><a href="#pdf">PDF</a></div>
+<button class="navbtn" id="themeBtn" type="button" aria-label="تبديل المظهر">☾</button>
+</nav></header>
+<main id="home">
+<section class="hero"><div class="hero-inner">
+<div class="hero-copy"><div class="eyebrow">منصة قرآنية • SUJDAH</div><h1>SUJDAH<span>سُجْدَة</span></h1><h2 style="font-size:clamp(24px,3vw,34px);color:#f5e9ca;margin:0">القرآن خريطة الحياة</h2><p>مصحفك الإلكتروني وتلاوات قرّائك المفضلين في مكان واحد. اقرأ، استمع، واجعل القرآن رفيق يومك.</p><div class="hero-actions"><a class="btn btn-gold" href="#mushaf">تصفح المصحف ←</a><a class="btn btn-outline" href="#recitations">استمع للتلاوات</a></div></div>
+<div class="hero-art"><div class="book-scene"><div class="arch"></div><div class="moon">☾</div><div class="openbook"><div class="page"></div><div class="page"></div></div></div></div>
+</div></section>
+<section class="features" aria-label="الخدمات">
+<article class="feature"><div class="ico">▤</div><h3>المصحف الإلكتروني</h3><p>تصفح القرآن الكريم بسهولة</p><a href="#mushaf">تصفح المصحف</a></article>
+<article class="feature"><div class="ico">♫</div><h3>التلاوات القرآنية</h3><p>استمع إلى كبار القراء</p><a href="#recitations">اختر قارئاً</a></article>
+<article class="feature"><div class="ico">PDF</div><h3>المصحف PDF</h3><p>الوصول إلى نسخ المصحف</p><a href="#pdf">عرض النسخ</a></article>
+<article class="feature"><div class="ico">۞</div><h3>أذكار المسلم</h3><p>أذكار الصباح والمساء وغيرها</p><a href="#azkar">تصفح الأذكار</a></article>
+</section>
+<section class="section" id="mushaf"><div class="section-head"><div><h2>المصحف الإلكتروني</h2><p>افتح المصحف وتابع القراءة عبر مصدر موثوق.</p></div></div>
+<div class="pdfbox"><div><h3>اقرأ القرآن الكريم</h3><p>يمكنك فتح المصحف الإلكتروني في نافذة مستقلة.</p></div><a class="btn btn-gold" href="https://quran.com/" target="_blank" rel="noopener">فتح المصحف الإلكتروني ↗</a></div></section>
+<section class="section" id="recitations"><div class="section-head"><div><h2>أصوات قرآنية</h2><p>اختر القارئ المفضل لديك. يمكن إضافة قراء آخرين لاحقاً.</p></div><a href="https://www.mp3quran.net/ar/" target="_blank" rel="noopener" style="color:var(--green);font-weight:bold">مكتبة التلاوات ↗</a></div>
+<div class="reciters" id="reciterList">
+<button class="reciter" data-reciter="عبد الباسط عبد الصمد"><span class="mic">♫</span><strong>عبد الباسط عبد الصمد</strong><small>قارئ القرآن الكريم</small></button>
+<button class="reciter" data-reciter="ماهر المعيقلي"><span class="mic">♫</span><strong>ماهر المعيقلي</strong><small>قارئ القرآن الكريم</small></button>
+<button class="reciter" data-reciter="عبد الرحمن السديس"><span class="mic">♫</span><strong>عبد الرحمن السديس</strong><small>قارئ القرآن الكريم</small></button>
+<button class="reciter" data-reciter="علي الحذيفي"><span class="mic">♫</span><strong>علي الحذيفي</strong><small>قارئ القرآن الكريم</small></button>
+<button class="reciter" data-reciter="محمد أيوب"><span class="mic">♫</span><strong>محمد أيوب</strong><small>قارئ القرآن الكريم</small></button>
+<button class="reciter" data-reciter="صالح البدير"><span class="mic">♫</span><strong>صالح البدير</strong><small>قارئ القرآن الكريم</small></button>
+<button class="reciter" data-reciter="عبد الودود حنيف"><span class="mic">♫</span><strong>عبد الودود حنيف</strong><small>قارئ القرآن الكريم</small></button>
+</div>
+<div class="player" style="margin-top:20px"><div><button type="button" aria-label="تشغيل" id="playBtn">▶</button></div><div><div id="playerStatus" class="status">اختر قارئاً ثم افتح مكتبة التلاوات للاستماع</div><audio controls preload="none" id="audioPlayer"></audio></div><a class="btn btn-gold" href="https://www.mp3quran.net/ar/" target="_blank" rel="noopener">استمع الآن ↗</a></div>
+<p style="color:var(--muted);font-size:12px">ملاحظة: تم ربط الموقع بمكتبة خارجية للتلاوات. لم نضع روابط صوتية مباشرة غير متحققة؛ يمكن إضافة روابط بث موثوقة لكل قارئ عند اعتمادها.</p>
+</section>
+<section class="section" id="pdf"><div class="section-head"><div><h2>المصحف بصيغة PDF</h2><p>روابط لمصادر المصاحف والطبعات المعتمدة.</p></div></div><div class="pdfbox"><div><h3>مجمع الملك فهد لطباعة المصحف الشريف</h3><p>المصدر الرسمي للمصاحف ونسخ القرآن.</p></div><a class="btn btn-gold" href="https://qurancomplex.gov.sa/" target="_blank" rel="noopener">زيارة المصدر الرسمي ↗</a></div></section>
+<section class="section" id="azkar"><div class="section-head"><div><h2>أذكار المسلم</h2><p>نماذج أولية للأذكار مع عدّاد للتكرار.</p></div></div>
+<div class="azkar-grid">
+<article class="zekr"><h3>ذكر الصباح والمساء</h3><p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.</p><button class="counter" data-count="100">التكرار: <span>0</span> / 100</button></article>
+<article class="zekr"><h3>الاستغفار</h3><p>أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.</p><button class="counter" data-count="100">التكرار: <span>0</span> / 100</button></article>
+<article class="zekr"><h3>التسبيح</h3><p>سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ.</p><button class="counter" data-count="33">التكرار: <span>0</span> / 33</button></article>
+</div><p style="font-size:12px;color:var(--muted)">هذه مجموعة تجريبية مختصرة؛ يُستحسن تدقيق النصوص والأعداد ومصادر التخريج قبل النشر النهائي.</p>
+</section>
+</main>
+<footer><strong>SUJDAH | سُجْدَة</strong><br>القرآن خريطة الحياة • القرآن خريطة الحياة<br><small>© <span id="year"></span> SUJDAH.com</small></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.reciter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.reciter').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('playerStatus').textContent='القارئ المختار: '+btn.dataset.reciter+' — افتح مكتبة التلاوات لاختيار السورة.';
+}));
+document.querySelectorAll('.counter').forEach(btn=>btn.addEventListener('click',()=>{
+ const span=btn.querySelector('span'), max=Number(btn.dataset.count);let n=Number(span.textContent);
+ n=n>=max?0:n+1;span.textContent=n;
+}));
+document.getElementById('playBtn').addEventListener('click',()=>document.getElementById('playerStatus').textContent='اختر قارئاً وسورة من مكتبة التلاوات الخارجية؛ لا يوجد ملف صوتي مباشر مضاف بعد.');
+document.getElementById('themeBtn').addEventListener('click',()=>{
+ document.body.classList.toggle('night');
+ if(document.body.classList.contains('night')){document.body.style.background='#15251f';document.body.style.color='#f4efdf'}
+ else{document.body.style.background='var(--cream)';document.body.style.color='var(--ink)'}
+});
+</script>
+</body></html>
