@@ -12,7 +12,7 @@
 a{color:inherit;text-decoration:none}button,select,input{font:inherit}button{cursor:pointer}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(10,48,37,.97);color:#fff;border-bottom:1px solid #b99143;backdrop-filter:blur(12px)}
 .nav{max-width:1200px;margin:auto;padding:10px 22px;display:flex;align-items:center;gap:22px}
-.brand{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:190px}.brand svg{width:44px;height:44px}.brand strong{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;color:#f5e9ca;line-height:1}.brand small{display:block;font-size:11px;color:var(--gold);letter-spacing:0}
+.brand{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:190px}.brand-mark{width:112px;height:54px;object-fit:contain}.brand strong{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;color:#f5e9ca;line-height:1}.brand small{display:block;font-size:11px;color:var(--gold);letter-spacing:0}
 .links{display:flex;gap:22px;align-items:center}.links a{font-size:14px;color:#f6f1e5}.links a:hover{color:var(--gold)}.navbtn{border:1px solid #789184;background:transparent;color:white;border-radius:22px;padding:6px 13px}
 .hero{background:radial-gradient(ellipse at 50% 20%,#24634b 0,#103f32 45%,#092c23 100%);color:#fff;position:relative;overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;background-image: repeating-linear-gradient(45deg,transparent 0 25px,#d6b66c 26px 27px,transparent 28px 52px)}
@@ -31,21 +31,35 @@ a{color:inherit;text-decoration:none}button,select,input{font:inherit}button{cur
 footer{background:#0b3025;color:#e9e2d0;padding:30px 22px;text-align:center;margin-top:70px}footer strong{color:var(--gold)}
 @media(max-width:850px){.links{gap:10px}.links a{font-size:12px}.hero-inner{grid-template-columns:1fr;text-align:center;padding-top:38px}.hero-copy{text-align:center}.hero-copy p{margin-inline:auto}.hero-art{min-height:220px}.features{grid-template-columns:repeat(2,1fr)}.reciters{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.nav{flex-wrap:wrap;gap:10px}.brand{min-width:0}.links{order:3;width:100%;justify-content:space-between;overflow:auto}.navbtn{margin-right:auto}.hero-inner{padding:35px 18px 55px}.hero p{font-size:15px}.features{gap:9px;padding:0 12px}.feature{padding:16px 9px}.feature h3{font-size:16px}.feature p{font-size:12px}.section{margin:48px auto}.section h2{font-size:24px}.reciters{grid-template-columns:repeat(2,1fr)}.player{grid-template-columns:1fr;gap:8px}.player select{max-width:none;width:100%}.azkar-grid{grid-template-columns:1fr}.pdfbox{display:block;text-align:center}.pdfbox .btn{margin-top:14px}}
+
+.azkar-categories{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;background:#eaf3ee;border:1px solid #b8d3c4;border-radius:12px;padding:18px;margin-bottom:20px}
+.azkar-tab{border:0;background:#21845b;color:#fff;border-radius:9px;padding:9px 15px;font-weight:bold}
+.azkar-tab:hover,.azkar-tab.active{background:#103f32;outline:2px solid #d6b66c;outline-offset:1px}
+.azkar-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.azkar-entry{background:#fffdf8;border:1px solid #dfc98f;border-radius:16px;padding:20px}
+.azkar-entry h3{margin:0 0 10px;color:#103f32;font-size:17px}
+.azkar-entry p{font-size:19px;line-height:2.1;margin:0 0 12px;color:#263c32}
+.azkar-entry small{color:#68766d}
+.azkar-disclaimer{font-size:12px;color:var(--muted);margin-top:14px}
+@media(max-width:600px){.azkar-content{grid-template-columns:1fr}.azkar-tab{font-size:13px;padding:8px 11px}}
+
+.user-approved-hero{background:#063e32;padding:0;overflow:hidden}
+.user-approved-hero img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:700px){.user-approved-hero img{width:100%;height:auto;object-fit:contain}}
 </style>
 </head>
 <body>
 <header class="topbar"><nav class="nav">
 <a class="brand" href="#home" aria-label="Sujdah home">
-<svg viewBox="0 0 100 100" role="img" aria-label="مصحف مفتوح وهلال"><path d="M50 9a24 24 0 1 0 24 36A27 27 0 0 1 50 9" fill="#e2c16d"/><path d="M12 49 Q31 39 50 53 Q69 39 88 49 L84 78 Q66 68 50 82 Q34 68 16 78Z" fill="#f7f1e4" stroke="#d6b66c" stroke-width="4"/><path d="M50 53V82M21 55q15-5 25 4M79 55q-15-5-25 4" fill="none" stroke="#174d3d" stroke-width="3"/></svg>
+<img class="brand-mark" src="sujdah-user-approved-logo.webp" alt="شعار SUJDAH المعتمد كما أرسله المستخدم">
 <span><strong>SUJDAH</strong><small>سُجدة | القرآن خريطة الحياة</small></span></a>
 <div class="links"><a href="#mushaf">المصحف</a><a href="#recitations">التلاوات</a><a href="#azkar">أذكار المسلم</a><a href="#pdf">PDF</a></div>
 <button class="navbtn" id="themeBtn" type="button" aria-label="تبديل المظهر">☾</button>
 </nav></header>
 <main id="home">
-<section class="hero"><div class="hero-inner">
-<div class="hero-copy"><div class="eyebrow">منصة قرآنية • SUJDAH</div><h1>SUJDAH<span>سُجْدَة</span></h1><h2 style="font-size:clamp(24px,3vw,34px);color:#f5e9ca;margin:0">القرآن خريطة الحياة</h2><p>مصحفك الإلكتروني وتلاوات قرّائك المفضلين في مكان واحد. اقرأ، استمع، واجعل القرآن رفيق يومك.</p><div class="hero-actions"><a class="btn btn-gold" href="#mushaf">تصفح المصحف ←</a><a class="btn btn-outline" href="#recitations">استمع للتلاوات</a></div></div>
-<div class="hero-art"><div class="book-scene"><div class="arch"></div><div class="moon">☾</div><div class="openbook"><div class="page"></div><div class="page"></div></div></div></div>
-</div></section>
+<section class="hero user-approved-hero" aria-label="SUJDAH — القرآن خريطة الحياة">
+<img src="sujdah-user-approved-hero.webp" alt="تصميم SUJDAH المعتمد: شخص في وضعية السجود بجانب مصحف مفتوح، مع عبارة القرآن خريطة الحياة" loading="eager">
+</section>
 <section class="features" aria-label="الخدمات">
 <article class="feature"><div class="ico">▤</div><h3>المصحف الإلكتروني</h3><p>تصفح القرآن الكريم بسهولة</p><a href="#mushaf">تصفح المصحف</a></article>
 <article class="feature"><div class="ico">♫</div><h3>التلاوات القرآنية</h3><p>استمع إلى كبار القراء</p><a href="#recitations">اختر قارئاً</a></article>
@@ -72,12 +86,26 @@ footer{background:#0b3025;color:#e9e2d0;padding:30px 22px;text-align:center;marg
 <p id="audioNotice" style="color:var(--muted);font-size:12px;margin-top:10px">يتم جلب التسجيلات وروابط الصوت من واجهة MP3Quran العامة. قد لا تتوفر تسجيلات لكل قارئ أو لكل سورة.</p>
 </section>
 <section class="section" id="pdf"><div class="section-head"><div><h2>المصحف بصيغة PDF</h2><p>روابط لمصادر المصاحف والطبعات المعتمدة.</p></div></div><div class="pdfbox"><div><h3>مجمع الملك فهد لطباعة المصحف الشريف</h3><p>المصدر الرسمي للمصاحف ونسخ القرآن.</p></div><a class="btn btn-gold" href="https://qurancomplex.gov.sa/" target="_blank" rel="noopener">زيارة المصدر الرسمي ↗</a></div></section>
-<section class="section" id="azkar"><div class="section-head"><div><h2>أذكار المسلم</h2><p>نماذج أولية للأذكار مع عدّاد للتكرار.</p></div></div>
-<div class="azkar-grid">
-<article class="zekr"><h3>ذكر الصباح والمساء</h3><p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.</p><button class="counter" data-count="100">التكرار: <span>0</span> / 100</button></article>
-<article class="zekr"><h3>الاستغفار</h3><p>أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.</p><button class="counter" data-count="100">التكرار: <span>0</span> / 100</button></article>
-<article class="zekr"><h3>التسبيح</h3><p>سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ.</p><button class="counter" data-count="33">التكرار: <span>0</span> / 33</button></article>
-</div><p style="font-size:12px;color:var(--muted)">هذه مجموعة تجريبية مختصرة؛ يُستحسن تدقيق النصوص والأعداد ومصادر التخريج قبل النشر النهائي.</p>
+<section class="section" id="azkar">
+<div class="section-head"><div><h2>أذكار المسلم</h2><p>اختر باب الذكر أو الدعاء لعرض الأذكار الخاصة به.</p></div></div>
+<div class="azkar-categories" id="azkarCategories">
+<button class="azkar-tab active" data-category="morning">أذكار الصباح</button>
+<button class="azkar-tab" data-category="evening">أذكار المساء</button>
+<button class="azkar-tab" data-category="afterPrayer">أذكار بعد الصلاة</button>
+<button class="azkar-tab" data-category="adhan">أذكار الأذان</button>
+<button class="azkar-tab" data-category="sleep">أذكار النوم</button>
+<button class="azkar-tab" data-category="mosque">أذكار المسجد</button>
+<button class="azkar-tab" data-category="wudu">أذكار الوضوء</button>
+<button class="azkar-tab" data-category="home">أذكار المنزل</button>
+<button class="azkar-tab" data-category="food">أذكار الطعام</button>
+<button class="azkar-tab" data-category="bathroom">أذكار الخلاء</button>
+<button class="azkar-tab" data-category="hajj">أذكار الحج والعمرة</button>
+<button class="azkar-tab" data-category="misc">أذكار متفرقة</button>
+<button class="azkar-tab" data-category="khatm">دعاء ختم القرآن</button>
+<button class="azkar-tab" data-category="deceased">أدعية للميت</button>
+</div>
+<div id="azkarContent" class="azkar-content" aria-live="polite"></div>
+<p class="azkar-disclaimer">تتضمن هذه النسخة أبواب الأذكار الواردة في الصورة ومجموعة أولية من الأدعية والأذكار. سنوسّع النصوص ونراجع التخريج والأعداد قبل اعتماد مكتبة شاملة نهائية.</p>
 </section>
 </main>
 <footer><strong>SUJDAH | سُجْدَة</strong><br>القرآن خريطة الحياة • القرآن خريطة الحياة<br><small>© <span id="year"></span> SUJDAH.com</small></footer>
@@ -147,11 +175,98 @@ async function loadSelectedAudio(){
 document.querySelectorAll('.reciter').forEach(btn=>btn.addEventListener('click',()=>chooseReciter(btn.dataset.reciter,btn)));
 recitationSelect.addEventListener('change',loadSelectedAudio);
 surahSelect.addEventListener('change',()=>{if(selectedRecitations.length)loadSelectedAudio();});
+audioPlayer.addEventListener('ended', async ()=>{
+ const current=Number(surahSelect.value||1);
+ if(current>=114){playerStatus.textContent='اكتملت تلاوة القرآن الكريم كاملاً.';return;}
+ const next=current+1;
+ surahSelect.value=String(next);
+ await loadSelectedAudio();
+ try{await audioPlayer.play();playerStatus.textContent='متابعة التلاوة: '+(surahSelect.options[surahSelect.selectedIndex]?.text||'السورة');}
+ catch(e){playerStatus.textContent='تم تجهيز السورة التالية. اضغط تشغيل لمتابعة الاستماع.';}
+});
+
 loadSurahs();
 document.querySelectorAll('.counter').forEach(btn=>btn.addEventListener('click',()=>{
  const span=btn.querySelector('span'), max=Number(btn.dataset.count);let n=Number(span.textContent);
  n=n>=max?0:n+1;span.textContent=n;
 }));
+
+
+const azkarData={
+ morning:[
+  ['سيد الاستغفار','اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ...'],
+  ['ذكر الصباح','أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.'],
+  ['التسبيح','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.']
+ ],
+ evening:[
+  ['ذكر المساء','أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.'],
+  ['سيد الاستغفار','اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ...'],
+  ['التسبيح','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.']
+ ],
+ afterPrayer:[
+  ['الاستغفار','أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ.'],
+  ['دعاء السلام','اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.'],
+  ['التسبيح والتحميد والتكبير','سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ.']
+ ],
+ adhan:[
+  ['الصلاة على النبي ﷺ','اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ.'],
+  ['دعاء الوسيلة','اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ.']
+ ],
+ sleep:[
+  ['قبل النوم','بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.'],
+  ['دعاء النوم','اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.'],
+  ['التسبيح قبل النوم','سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ.']
+ ],
+ mosque:[
+  ['الذهاب إلى المسجد','اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَاجْعَلْ فِي سَمْعِي نُورًا، وَفِي بَصَرِي نُورًا.'],
+  ['دخول المسجد','بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.'],
+  ['الخروج من المسجد','بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.']
+ ],
+ wudu:[
+  ['قبل الوضوء','بِسْمِ اللَّهِ.'],
+  ['بعد الوضوء','أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ.'],
+  ['الدعاء بعد الوضوء','اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.']
+ ],
+ home:[
+  ['دخول المنزل','بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا.'],
+  ['الخروج من المنزل','بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.']
+ ],
+ food:[
+  ['قبل الطعام','بِسْمِ اللَّهِ.'],
+  ['إذا نسي التسمية','بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ.'],
+  ['بعد الطعام','الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ.']
+ ],
+ bathroom:[
+  ['قبل دخول الخلاء','اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ.'],
+  ['بعد الخروج','غُفْرَانَكَ.']
+ ],
+ hajj:[
+  ['التلبية','لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ.'],
+  ['الدعاء عند استلام الحجر','بِسْمِ اللَّهِ، وَاللَّهُ أَكْبَرُ.'],
+  ['الدعاء بين الركن اليماني والحجر الأسود','رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً، وَفِي الْآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ.']
+ ],
+ misc:[
+  ['دعاء جامع','رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً، وَفِي الْآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ.'],
+  ['الاستغفار','أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.'],
+  ['الكرب','لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ.']
+ ],
+ khatm:[
+  ['دعاء ختم القرآن','اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ، وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً.'],
+  ['الدعاء بالقبول','اللَّهُمَّ تَقَبَّلْ مِنَّا تِلَاوَتَنَا، وَاجْعَلِ الْقُرْآنَ حُجَّةً لَنَا لَا عَلَيْنَا.']
+ ],
+ deceased:[
+  ['الدعاء للميت','اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ.'],
+  ['الدعاء بالمغفرة','اللَّهُمَّ اغْفِرْ لَهُ وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ.']
+ ]
+};
+const azkarNames={morning:'أذكار الصباح',evening:'أذكار المساء',afterPrayer:'أذكار بعد الصلاة',adhan:'أذكار الأذان',sleep:'أذكار النوم',mosque:'أذكار المسجد',wudu:'أذكار الوضوء',home:'أذكار المنزل',food:'أذكار الطعام',bathroom:'أذكار الخلاء',hajj:'أذكار الحج والعمرة',misc:'أذكار متفرقة',khatm:'دعاء ختم القرآن',deceased:'أدعية للميت'};
+function showAzkar(key){
+ const list=azkarData[key]||[];
+ document.querySelectorAll('.azkar-tab').forEach(b=>b.classList.toggle('active',b.dataset.category===key));
+ document.getElementById('azkarContent').innerHTML=list.map((item,i)=>`<article class="azkar-entry"><h3>${item[0]}</h3><p>${item[1]}</p><small>${azkarNames[key]} • ${i+1}</small></article>`).join('');
+}
+document.querySelectorAll('.azkar-tab').forEach(b=>b.addEventListener('click',()=>showAzkar(b.dataset.category)));
+showAzkar('morning');
 
 document.getElementById('themeBtn').addEventListener('click',()=>{
  document.body.classList.toggle('night');
